@@ -1,0 +1,110 @@
+{
+  "name": "JROC POC",
+  "dataColors": [
+    "#1F6A9C",
+    "#C27323",
+    "#7B4FA0",
+    "#4E7A2E",
+    "#9A968C",
+    "#5B8DB8",
+    "#D9A35F",
+    "#A487BF"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2B2A27",
+  "tableAccent": "#1F6A9C",
+  "good": "#4E7A2E",
+  "neutral": "#C27323",
+  "bad": "#A33A2B",
+  "minimum": "#E8F1F7",
+  "center": "#7FB0D3",
+  "maximum": "#0B3F63",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#054F7D"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#2B2A27"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#2B2A27"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5E5A50"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false,
+            "transparency": 100
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#2B2A27"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "left"
+          }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 12,
+            "right": 12
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F0E8"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
