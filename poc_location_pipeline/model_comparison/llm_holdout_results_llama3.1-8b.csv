@@ -1,0 +1,40 @@
+map_lat,map_lon,location_method,llm_site_id,llm_other_place,llm_evidence,llm_confidence,llm_model,note_sha
+37.552224,-77.517472,llm_site,PONY,,NONE,high,ollama:llama3.1:8b,3e7d6da99731
+37.533637,-77.445376,llm_site,TRED,,NONE,high,ollama:llama3.1:8b,9a3b4df84364
+37.530741,-77.455404,llm_site,BELLE,,rock,high,ollama:llama3.1:8b,1a89b35a4921
+,,llm_off_list,,Texas Beach,"pt out of water on arrival to crew, eval only",high,ollama:llama3.1:8b,c3c41bbf822b
+37.531882,-77.434462,llm_site,PIPE,,"caller reported person from Browns headed downstream, R1 checked Belle first then located subj at Pipeline, pulled to catwalk access. no inj.",high,ollama:llama3.1:8b,75f32e0de199
+37.561655,-77.542582,llm_site,HUG,,///,high,ollama:llama3.1:8b,560af6c070c6
+37.528301,-77.475311,llm_site,42ND,,"PFD/throw bag used, assisted to bank",high,ollama:llama3.1:8b,febd6d91769a
+37.531882,-77.434462,llm_site,PIPE,,rock mid river,high,ollama:llama3.1:8b,4c8b7525fda8
+37.532563,-77.441084,llm_site,BROWN,,NONE,high,ollama:llama3.1:8b,cfdc9f4ce585
+37.533637,-77.445376,llm_site,TRED,NONE,NONE,high,ollama:llama3.1:8b,85f93a3ebc97
+37.558554,-77.526598,llm_site,ZDAM,,NONE,high,ollama:llama3.1:8b,68dbe05e4da6
+37.52716,-77.469861,llm_site,REEDY,,NONE,high,ollama:llama3.1:8b,7c328b2954c6
+37.531882,-77.434462,llm_site,PIPE,,caller reported person from Pipeline floating,high,ollama:llama3.1:8b,5de83f51d759
+37.559948,-77.575019,llm_site,BOSH,,,high,ollama:llama3.1:8b,a89cc273739d
+37.531882,-77.434462,llm_site,PIPE,,boulder,high,ollama:llama3.1:8b,f90d7819c40e
+37.533637,-77.445376,llm_site,TRED,,NONE,high,ollama:llama3.1:8b,ccec6a4ecf2f
+37.520293,-77.417614,llm_site,ANC,,,high,ollama:llama3.1:8b,29eba0683787
+37.528301,-77.475311,llm_site,42ND,,NONE,high,ollama:llama3.1:8b,3911114f1e2d
+37.552224,-77.517472,llm_site,PONY,,NONE,high,ollama:llama3.1:8b,9eaf2c98c9ba
+37.528301,-77.475311,llm_site,42ND,,Dispatch info placed pt near Reedy. E17 checked 42nd access while R1 worked upstream and located pt at 42nd St rocks. assisted out.,high,ollama:llama3.1:8b,bc8a301e1b2d
+37.530741,-77.455404,llm_site,BELLE,,///lower.tip.belle.isle,high,ollama:llama3.1:8b,5bbb13f5cbad
+37.561655,-77.542582,llm_site,HUG,,NONE,high,ollama:llama3.1:8b,b3d20a763a91
+37.528301,-77.475311,llm_site,42ND,,NONE,high,ollama:llama3.1:8b,b3841473f56d
+37.531882,-77.434462,llm_site,PIPE,,"R1 located male at Pipeline Rapids, hanging onto exposed rock river left. secured w PFD and walked/swim assisted to bank.",high,ollama:llama3.1:8b,4824f947b8ca
+37.532563,-77.441084,llm_site,BROWN,,NONE,high,ollama:llama3.1:8b,05cb9f18522a
+37.559948,-77.575019,llm_site,BOSH,,"pt located below dam river rt, conscious on rocks",high,ollama:llama3.1:8b,a3f210403cd5
+37.531882,-77.434462,llm_site,PIPE,,NONE,high,ollama:llama3.1:8b,7c93c6beb612
+37.528074,-77.43403,llm_site,MAYO,,///located under Mayo Bridge on pier footing,high,ollama:llama3.1:8b,bcba89e4de63
+37.520293,-77.417614,llm_site,ANC,NONE,NONE,high,ollama:llama3.1:8b,f23f4e15f386
+37.558554,-77.526598,llm_site,ZDAM,,"caller at Pony, R1 launched from Hug, found subj approx 200 yards below Z-Dam on rock",high,ollama:llama3.1:8b,4e6c1a4bdad5
+37.52716,-77.469861,llm_site,REEDY,,minor scrapes,high,ollama:llama3.1:8b,100ff13ff547
+37.533637,-77.445376,llm_site,TRED,,record_location tool called,high,ollama:llama3.1:8b,0f6a39d3f94e
+37.520293,-77.417614,llm_site,ANC,,,high,ollama:llama3.1:8b,4631ec0f1c5e
+37.533637,-77.445376,llm_site,TRED,,Floodwall Walk river side,high,ollama:llama3.1:8b,e1584cf101c4
+37.533637,-77.445376,llm_site,TRED,,NONE,high,ollama:llama3.1:8b,bd9799cd8223
+37.552224,-77.517472,llm_site,PONY,,Note: R1 searched from Z dam upstream after 911 caller lost sight. E13 had witness at Pony access. subj located Pony rocks river center and assisted off.,high,ollama:llama3.1:8b,bbf496ea8cde
+37.561655,-77.542582,llm_site,HUG,,,high,ollama:llama3.1:8b,19902c2aad73
+37.530741,-77.455404,llm_site,BELLE,,"R1 located pt Belle Isle north channel rocks, assisted to shore, no inj.",high,ollama:llama3.1:8b,763342545d63
+37.531882,-77.434462,llm_site,PIPE,,NONE,high,ollama:llama3.1:8b,3a1cb190fc00

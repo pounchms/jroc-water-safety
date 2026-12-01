@@ -10,7 +10,7 @@ VCU MDA practicum, 2026, for the James River Outdoor Coalition (JROC). Team: Mat
 
 | Folder / file | What it is | Runs by itself? |
 |---|---|---|
-| `poc_location_pipeline/` | The main deliverable: synthetic incidents, firefighter-style notes, the location parser, its evaluation, and the file the Tableau dashboard reads (`incidents_public.csv`). **Start with its README.** | No, run by hand (see below) |
+| `poc_location_pipeline/` | The main deliverable: synthetic incidents, firefighter-style notes, the location parser, its evaluation, and the file the dashboard reads (`incidents_public.csv`). **Start with its README.** | No, run by hand (see below) |
 | `poc_location_pipeline/fetch_river_history.py` | Adds real USGS river flow, and its 24/72-hour change, to any CSV of incidents by date. **Use this when real incident data arrives.** | Run by hand |
 | `.github/workflows/` + `usgs_james_river.py`, `pipeline/usgs_upstream.py`, `pipeline/nws_weather.py` | Three daily jobs that saved Richmond river readings (USGS 02037500), the upstream gauge at Bent Creek (USGS 02026000), and Richmond weather (NWS KRIC). **Disabled October 2026**; see below. | No (disabled) |
 | `pipeline/` | Shared code. `join_features.py` computes the 24/72-hour river changes; `fetch_river_history.py` and the fixes in `poc_location_pipeline` use it. `risk_index.py` is the July rule-based risk score; it was never validated, and only the disabled river job still imports it. `usgs_history.py`, `upstream_lag.py` and `build_historical_incidents.py` are the one-time backfill and analysis scripts behind the incident dataset. | Run by hand |
@@ -39,7 +39,7 @@ Results are cached, so a rerun on unchanged notes takes seconds.
     - **The jobs call a USGS service** (`waterservices.usgs.gov`) that USGS is replacing, so they would eventually break.
 
   The workflow files are still here. To turn a job back on: GitHub, then **Actions**, then pick the workflow, then **Enable workflow**. While they ran, they worked unattended. Failures were rare and came from short USGS outages, which a retry fix in September 2026 covered.
-- **Ownership:** this repo, the `jrocwatersafety@gmail.com` account and the Tableau Public dashboard must belong to JROC, not a student. The checklist and account details are in `JROC_Handoff_Guide.md`, which is kept **outside** this repo on purpose. Never commit passwords, API keys or service-account files here; `.gitignore` blocks the common ones.
+- **Ownership:** this repo and the `jrocwatersafety@gmail.com` account must belong to JROC, not a student. The dashboard is a Power BI file plus a PDF export in `dashboard/`; a link published from a student account would stop working, so none is handed over. The checklist and account details are in `JROC_Handoff_Guide.md`, which is kept **outside** this repo on purpose. Never commit passwords, API keys or service-account files here; `.gitignore` blocks the common ones.
 - **Retired in September and October 2026:** the Google Sheets sync, the daily risk-index job, the GitHub Pages site, the planned near-miss QR form, and the early demo and test scripts. Their code is still in git history: `git checkout 12c0286` shows the repo as it was before the cleanup.
 
 ## What would make this real

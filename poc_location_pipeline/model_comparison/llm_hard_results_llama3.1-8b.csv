@@ -1,0 +1,39 @@
+map_lat,map_lon,location_method,llm_site_id,llm_other_place,llm_evidence,llm_confidence,llm_model,note_sha
+37.52716,-77.469861,llm_site,REEDY,NONE,NONE,high,ollama:llama3.1:8b,cb2c56a6b4f9
+37.532563,-77.441084,llm_site,BROWN,,rope team deployed,high,ollama:llama3.1:8b,65cdce83130c
+37.528074,-77.43403,llm_site,MAYO,,NONE,high,ollama:llama3.1:8b,bb3383a3e23b
+37.531882,-77.434462,llm_site,PIPE,,NONE,high,ollama:llama3.1:8b,c926c41e11a6
+37.561655,-77.542582,llm_site,HUG,,cold exposure,high,ollama:llama3.1:8b,5dc97376bd51
+37.552224,-77.517472,llm_site,PONY,,NONE,high,ollama:llama3.1:8b,48563732fd53
+37.520293,-77.417614,llm_site,ANC,,,high,ollama:llama3.1:8b,0b17430ad6b8
+37.530741,-77.455404,llm_site,BELLE,NONE,,high,ollama:llama3.1:8b,bf7b9c483360
+37.559948,-77.575019,llm_site,BOSH,,,high,ollama:llama3.1:8b,a5b69c015218
+37.520293,-77.417614,llm_site,ANC,Belle Isle,NONE,high,ollama:llama3.1:8b,c21f5bbf685e
+37.52716,-77.469861,llm_site,REEDY,NONE,NONE,high,ollama:llama3.1:8b,f50003d32de4
+37.558554,-77.526598,llm_site,ZDAM,,,high,ollama:llama3.1:8b,9e1fee5f7685
+,,llm_off_list,,Texas Beach,,high,ollama:llama3.1:8b,fc2f15d04100
+37.558554,-77.526598,llm_site,ZDAM,Williams Island Dam,rope rescue,high,ollama:llama3.1:8b,77b84b045e9e
+37.533637,-77.445376,llm_site,TRED,NONE,NONE,high,ollama:llama3.1:8b,8a4cad7b7894
+37.520293,-77.417614,llm_site,ANC,NONE,NONE,high,ollama:llama3.1:8b,faacae684c8f
+37.528074,-77.43403,llm_site,MAYO,NONE,"Pt found at the Nickel Bridge, eddy on river right.",high,ollama:llama3.1:8b,0f2592d83aed
+37.552224,-77.517472,llm_site,PONY,,"PP rapids, 2 tubers stuck on a rock. Handed off to EMS.",high,ollama:llama3.1:8b,ca7fb266b552
+37.561655,-77.542582,llm_site,HUG,,NONE,high,ollama:llama3.1:8b,bce9c4a9f107
+37.559948,-77.575019,llm_site,BOSH,,"At Bosher's, fisherman slipped below the dam face.",high,ollama:llama3.1:8b,84dc838f0728
+37.528301,-77.475311,llm_site,42ND,,,high,ollama:llama3.1:8b,929dff61db99
+37.558554,-77.526598,llm_site,ZDAM,,,high,ollama:llama3.1:8b,a6fd9a27cde7
+37.530741,-77.455404,llm_site,BELLE,,,high,ollama:llama3.1:8b,2eb6fee943fa
+37.528301,-77.475311,llm_site,42ND,,"river left, on a ledge, below the 42nd St entrance",high,ollama:llama3.1:8b,db05f76fe991
+37.528074,-77.43403,llm_site,MAYO,,pt holding a bridge pier,high,ollama:llama3.1:8b,e5cb58f12a09
+37.531882,-77.434462,llm_site,PIPE,,///pipeline.walkway.end.of.pipeline.walkway,high,ollama:llama3.1:8b,d3d2b619b3a0
+37.52716,-77.469861,llm_site,REEDY,NONE,"Across the river from the Reedy Creek entrance, pt on the island side.",high,ollama:llama3.1:8b,ab31f18fb1e8
+37.530741,-77.455404,llm_site,BELLE,,NONE,low,ollama:llama3.1:8b,95c52d3d206b
+,,unplaced,,,,high,ollama:llama3.1:8b,3c717d36ed44
+,,unplaced,,,,high,ollama:llama3.1:8b,eeecb941c388
+,,unplaced,,,,high,ollama:llama3.1:8b,5c73d984362e
+37.552224,-77.517472,llm_site,PONY,,Pt says he usually paddles at Pony Pasture; today's location not recorded.,low,ollama:llama3.1:8b,b498f1e24865
+37.56078,-77.5359,llm_gps,REEDY,NONE,caller's phone,high,ollama:llama3.1:8b,ce7587d2c39f
+37.51455,-77.42124,llm_gps,PIPE,,coords from boat GPS,high,ollama:llama3.1:8b,89968d31496f
+37.532563,-77.441084,llm_site,BROWN,,NONE,low,ollama:llama3.1:8b,43684a629a03
+37.533637,-77.445376,llm_site,TRED,,NONE,high,ollama:llama3.1:8b,21fc7e7ee097
+37.520293,-77.417614,llm_site,ANC,NONE,,high,ollama:llama3.1:8b,24260375461a
+37.561655,-77.542582,llm_site,HUG,,,high,ollama:llama3.1:8b,4249bd8ff9f6
