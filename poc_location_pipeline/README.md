@@ -1,6 +1,6 @@
 # POC location pipeline: from firefighter notes to map points
 
-> **Start here (updated 2026-10-05).** This README grew as the project did. Sections are in the order things happened, so **the early results tables are out of date**. The current numbers are in the last sections: *Second run*, *Site check*, *Dates and river readings fixed* and *Cross-model test set*.
+> **Start here (updated 2026-12-01).** This README grew as the project did. Sections are in the order things happened, so **the early results tables are out of date**. The current numbers are in the last sections: *Second run*, *Site check*, *Dates and river readings fixed* and *Cross-model test set*.
 >
 > | Test set | Notes | Rules F1 | Local AI F1 |
 > |---|---|---|---|
@@ -8,9 +8,11 @@
 > | Claude-written, cancelled calls excluded | 374 | 0.90 | 0.98 |
 > | Hard set | 38 | 0.70 | 0.95 |
 >
+> **Map accuracy:** a place name puts the dot a median of **217 m** from the incident (the 184 place-name incidents on the map). `location_match_summary.csv` shows 224 m because it also counts 53 calls cancelled before a crew arrived, which never go on the map. GPS and what3words points land within a metre.
+>
 > **Current run order** (Windows cmd, this folder, Ollama running): `set LLM_BACKEND=ollama`, then `python llm_extract.py mainllm`, `python llm_extract.py hard`, `python llm_extract.py holdout`, `python extract_locations.py`, `python evaluate_parsers.py`. **Don't rerun** `generate_narratives.py`, `generate_narratives_llm.py`, `migrate_site_coords.py` or `fill_discharge_and_trim.py`. They're one-time steps; rerunning them rebuilds the data and breaks the match between notes and answer key.
 
-**What it shows:** incident locations can be pulled automatically out of free-text narratives written in the formats firefighters actually use (what3words, GPS, place names, vague descriptions). The output is a CSV you can open in Tableau.
+**What it shows:** incident locations can be pulled automatically out of free-text narratives written in the formats firefighters actually use (what3words, GPS, place names, vague descriptions). The output is a CSV the Power BI dashboard in `../dashboard/` reads.
 
 **What it does NOT show:** where incidents really happen. The incidents and their coordinates are synthetic (from Divya's generator). A map made from them only reflects the assumptions built into the generator. Say this plainly in the report.
 
@@ -48,15 +50,15 @@ Put this in the report too. It's a real adoption barrier for RFD and JROC, along
 
 | File | Purpose |
 |---|---|
-| `river_sites.csv` | Place-name lookup table: 12 river sites plus aliases and common misspellings. **Coordinates are the centroids of Divya's synthetic points and haven't been checked on a map yet (`coords_verified = no`). Checking them is task V-03 on the project board.** |
+| `river_sites.csv` | Place-name lookup table: 12 river sites plus aliases and common misspellings. Coordinates were checked by hand on 2026-09-28 (`coords_verified = yes`); see *Site check* below. |
 | `w3w_client.py` | what3words lookups plus cache (mock or live) |
 | `generate_narratives.py` | Writes synthetic narratives. The `FORMAT_MIX` shares (how often each location format appears) are assumptions, not data. |
 | `extract_locations.py` | Parser. Tries what3words first, then GPS, then an exact place-name match, then a fuzzy match. Anything left is unplaced. |
 | `incidents_geocoded.csv` | Internal full output, including the what3words addresses. **Don't publish it.** |
-| `incidents_public.csv` | **Tableau input.** Same columns, with the addresses redacted. Use `map_lat`/`map_lon`, filter on `placed = TRUE`, and color or filter by `location_method` |
+| `incidents_public.csv` | **Dashboard input.** Same columns, with the addresses redacted. Use `map_lat`/`map_lon`, filter on `on_map = TRUE`, and color or filter by `location_method` |
 | `location_match_summary.csv` | Placement rate and error distance for each method |
 
-## Results from the current run (seed 42, mock mode)
+## First-run results (seed 42, mock mode; out of date, see Start here)
 
 | Method | Share of incidents | Median error |
 |---|---|---|
@@ -72,9 +74,9 @@ Put this in the report too. It's a real adoption barrier for RFD and JROC, along
 
 The columns in `incidents_public.csv` won't change when the live what3words run happens. Only the values in the what3words rows will. The dashboard can be built now against the mock file.
 
-| Column | Use in Tableau |
+| Column | Use in the dashboard |
 |---|---|
-| `map_lat`, `map_lon` | Map point. Only filled in when `placed = TRUE` |
+| `map_lat`, `map_lon` | Map point. Filter the map on `on_map = TRUE` |
 | `location_method` | what3words / gps / landmark_exact / landmark_fuzzy / w3w_off_river / w3w_unresolved / unplaced |
 | `location_confidence` | 1.0 for exact matches, the fuzzy-match score for typo'd place names, 0 when unplaced |
 | `map_layer` | `site_circle` (place-name hits, all on a site's center: draw **one circle per site, sized by count**) · `precise_point` (what3words/GPS: draw **individual dots**) · `not_mapped`. Don't use a density heatmap. It would turn the 243 site-center hits into 12 hotspots and make the data look more precise than it is. |
@@ -84,11 +86,11 @@ The columns in `incidents_public.csv` won't change when the live what3words run 
 | `incident_class`, `fatality_count`, `rescued_count`, `alarm_datetime`, `discharge_cfs`, ... | Divya's original columns, unchanged |
 | *(removed)* | The simulation's answer key (`truth_lat`/`truth_lon`, `location_format_true`, `landmark_cross_street`, `river_section`, `location_quality`) exists only in the internal `incidents_geocoded.csv`. Real RFD data wouldn't have these columns, so the dashboard never sees them. |
 
-## Caveats to state before a grader does
+## Caveats
 
 1. **The 0 m what3words error is built in.** Mock mode stores the true point. Live what3words returns the center of a 3 m square, so real error is about 2 m at most.
 2. **Typos are handled with a distance check.** With the real service, a misspelled address often turns out to be a *different valid address* somewhere else. This is the main published criticism of what3words for emergency use. The extractor now rejects any what3words or GPS point more than 500 m from the river centerline (`w3w_off_river`). Mock mode imitates the problem by sending 70% of typo'd addresses to a random location far away. Live mode needs no imitation.
-3. **The ~520 m place-name error comes from two things.** First, 35% of simulated incidents happen between sites. A firefighter names the nearest site, so the point lands at that site's center. Second, the site coordinates haven't been verified, and several are hundreds of meters from the river (task V-03). Once V-03 is done, expect this number to drop. Report it as "hundreds of meters," not as a precise figure.
+3. **Place-name points are approximate.** 35% of simulated incidents happen between sites. A firefighter names the nearest site, so the point lands at that site's center. The first run showed about 520 m; after the 2026-09-28 site check the median is **217 m** for incidents on the map.
 4. **There's no evidence RFD uses what3words.** Present it as one of several formats the pipeline can handle, not as how RFD works today.
 
 ## LLM parser and parser comparison (optional, for the NLP analysis)
@@ -104,7 +106,7 @@ python evaluate_parsers.py              # precision / recall / F1 for each parse
 
 - **Model:** defaults to `claude-sonnet-5`. To use another, set `ANTHROPIC_MODEL`. Haiku 4.5 is cheaper, but it's scheduled to retire as early as 2026-10-15, which is before the presentation.
 - **Cache:** every answer is saved in `llm_cache.json`, so reruns are free and results can be reproduced.
-- **`hard_test_notes.csv`:** 38 hand-written notes built to break the rules: negation or corrections, two places in one note, places not on the site list, abbreviations, relative directions, noisy GPS, and typos. The `gold_site` column is **where the patient was located**. `OFFLIST` and `NONE` mean the right answer is to leave the note off the map.
+- **`hard_test_notes.csv`:** 38 Claude-written notes built to break the rules: negation or corrections, two places in one note, places not on the site list, abbreviations, relative directions, noisy GPS, and typos. The `gold_site` column is **where the patient was located**. `OFFLIST` and `NONE` mean the right answer is to leave the note off the map.
 - **spaCy baseline:** optional. Install with `pip install spacy` and `python -m spacy download en_core_web_sm`. It hasn't been test-run yet because spaCy couldn't be installed in the build environment.
 
 **Rule parser scores so far:**
@@ -171,8 +173,8 @@ Decision: no paid what3words plan. The three-word addresses in the data are made
 
 ## Test notes and site check
 
-- `HOLDOUT_INSTRUCTIONS.md` → team fills `holdout_notes.csv` → `python llm_extract.py holdout` (with `set LLM_BACKEND=ollama`) → `python evaluate_parsers.py` adds a `holdout` row and a table by author.
-- `SITE_CHECK_INSTRUCTIONS.md` → task V-03. Afterward, rerun only `extract_locations.py` and `evaluate_parsers.py`.
+- `holdout_notes.csv` (39 ChatGPT-written notes, see *Cross-model test set*) → `python llm_extract.py holdout` (with `set LLM_BACKEND=ollama`) → `python evaluate_parsers.py` adds a `holdout` row.
+- The site check is done (see the next section). After any change to `river_sites.csv`, rerun only `extract_locations.py` and `evaluate_parsers.py`.
 
 ## Site check (V-03) and re-placement, 2026-09-28
 

@@ -4,6 +4,7 @@ __pycache__/
 
 # Location pipeline: backups, regenerable or bulky working files
 poc_location_pipeline/_pre_*/
+poc_location_pipeline/_qwen_backup_*/
 poc_location_pipeline/gen_cache.json
 poc_location_pipeline/gen_prompts*.jsonl
 poc_location_pipeline/gen_answers*.jsonl

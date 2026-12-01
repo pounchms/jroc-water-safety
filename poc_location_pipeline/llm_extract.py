@@ -232,7 +232,7 @@ if __name__ == "__main__":
     if which == "hard":
         df = pd.read_csv("hard_test_notes.csv")
         run(df.note.tolist()[:limit], "llm_hard_results.csv")
-    elif which == "holdout":  # human-written notes, see HOLDOUT_INSTRUCTIONS.md
+    elif which == "holdout":  # cross-model test notes (ChatGPT-written), see README
         df = pd.read_csv("holdout_notes.csv").dropna(subset=["note"])
         run(df.note.tolist()[:limit], "llm_holdout_results.csv")
     elif which == "mainllm":  # Claude-written notes from generate_narratives_llm.py

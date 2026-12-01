@@ -8,10 +8,10 @@
 ## Setup (once)
 1. View > Themes > Browse for themes > `JROC_theme.json`. Visual backgrounds and borders turn off, since the panels are part of the background image.
 2. Every page: Format page > Canvas settings > Type **16:9 (1280 x 720)**. Her two pages are currently different sizes (1280x720 and 1920x1080).
-3. Format page > Canvas background > Image = `JROC_bg_<page>.png`, Image fit = **Fit**, Transparency = **0%**.
+3. Format page > Canvas background > Image = `backgrounds/JROC_bg_<page>_v2.png` (the only backgrounds the dashboard uses), Image fit = **Fit**, Transparency = **0%**.
 4. Delete the logo image visual and the title text boxes. Both are now part of the background.
-5. Position each visual by typing X/Y/W/H in Format > General > Properties. The `_GUIDE.png` files show every slot with its exact numbers.
-6. The background PNGs are 2560x1440 (2x) so they stay sharp on Publish to web. To edit any text, change `build_bg.py` and rerun it, or open the `.svg` in Figma or Inkscape.
+5. Position each visual by typing X/Y/W/H in Format > General > Properties. Run `python build_bg.py` to write `_GUIDE.svg` files that show every slot with its exact numbers.
+6. The background PNGs are 2560x1440 (2x) so they stay sharp on Publish to web. To edit any text, change `build_bg.py`, rerun it, and export the `.svg` it writes to PNG (Figma or Inkscape).
 
 ## Data
 - One table: `incidents_public.csv` (the redacted file, never `incidents_geocoded.csv`).
@@ -86,7 +86,7 @@ RETURN DIVIDE ( placed, contact )
 -- The denominator ignores the page's on_map filter and the map-layer slicer. No slicers set = 70.3% (263/374).
 Rescued = SUM(incidents_public[rescued_count])
 ```
-Median place-name error comes from `location_match_summary.csv` (llm_site median, about 224 m). Enter it as a measure or a card from that file. Don't compute it from `sim_error_m` unless you've checked that column against the summary file.
+Median place-name error is **217 m**: the median `sim_error_m` of the 184 incidents with `location_method = llm_site` and `on_map = TRUE`. Use 217 everywhere. `location_match_summary.csv` says 224 m because it also counts the 53 place-name calls cancelled before a crew arrived, which never appear on the map.
 
 ## Page 1: Where incidents happen
 - **Page filter:** on_map = TRUE.

@@ -2,7 +2,7 @@
 Step 2 - pull a map point out of each free-text narrative.
 
 Input : incidents_with_narratives.csv, river_sites.csv, w3w_cache.json
-Output: incidents_geocoded.csv   (load this into Tableau)
+Output: incidents_geocoded.csv   (internal only; the dashboard reads incidents_public.csv)
         location_match_summary.csv
 
 Order of preference (most precise first):
@@ -188,7 +188,7 @@ def main():
                   "firefighter_narrative_template"]
     public = public.drop(columns=answer_key, errors="ignore")
     public = public.rename(columns={"error_m": "sim_error_m"})
-    # Map design: place-name hits all sit on a site centre, so Tableau draws them as one
+    # Map design: place-name hits all sit on a site centre, so the dashboard draws them as one
     # sized circle per site; what3words/GPS hits are real points, drawn as individual dots.
     public["map_layer"] = public.location_method.map(
         {"landmark_exact": "site_circle", "landmark_fuzzy": "site_circle", "llm_site": "site_circle",
