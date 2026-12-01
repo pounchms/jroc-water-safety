@@ -1,6 +1,7 @@
 # JROC dashboard rebuild: backgrounds and visuals
 
 ## Opening the dashboard on another computer
+- No Power BI? Open `dashboard.pdf`, an export of every page.
 - `dashboard.pbix` opens in Power BI Desktop (free, Windows only). The data is saved inside the file, so it opens and shows the last refreshed numbers on any computer.
 - **Refresh** will fail at first: the file still points to the CSVs at their path on the laptop it was built on. To fix it once: Home > Transform data (arrow) > Data source settings > select each source > Change Source > browse to the same file in your copy of this repo (`poc_location_pipeline\incidents_public.csv`, `poc_location_pipeline\parser_eval.csv`) > OK > Close > Refresh. Power BI remembers the new paths after you save.
 
