@@ -1,5 +1,9 @@
 # JROC dashboard rebuild: backgrounds and visuals
 
+## Opening the dashboard on another computer
+- `dashboard.pbix` opens in Power BI Desktop (free, Windows only). The data is saved inside the file, so it opens and shows the last refreshed numbers on any computer.
+- **Refresh** will fail at first: the file still points to the CSVs at their path on the laptop it was built on. To fix it once: Home > Transform data (arrow) > Data source settings > select each source > Change Source > browse to the same file in your copy of this repo (`poc_location_pipeline\incidents_public.csv`, `poc_location_pipeline\parser_eval.csv`) > OK > Close > Refresh. Power BI remembers the new paths after you save.
+
 ## Setup (once)
 1. View > Themes > Browse for themes > `JROC_theme.json`. Visual backgrounds and borders turn off, since the panels are part of the background image.
 2. Every page: Format page > Canvas settings > Type **16:9 (1280 x 720)**. Her two pages are currently different sizes (1280x720 and 1920x1080).
